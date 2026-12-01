@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>경복궁 문화유산 탐방</title>
+
+<link rel="stylesheet"
+href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+<style>
+
+/* 갤러리 2열 반응형 그리드 */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 5px;
+}
+
+/* 갤러리 이미지 */
+.gallery-item {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* 마우스 hover 효과 */
+.gallery-item:hover {
+    transform: scale(1.04);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 원본 이미지 팝업 */
+#galleryPopup {
+    width: 90%;
+    max-width: 700px;
+    padding: 15px;
+}
+
+#popupImage {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    margin: 10px auto;
+}
+
+#popupTitle {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 작은 화면 대응 */
+@media screen and (max-width: 360px) {
+    .gallery-grid {
+        gap: 6px;
+    }
+
+    .gallery-item {
+        height: 120px;
+    }
+}
+
+</style>
+
+<script>
+
+/* 페이지 전환 시 미디어 정지 */
+$(document).on("pagebeforechange", function() {
+
+    $("video").each(function() {
+        this.pause();
+    });
+
+    $("audio").each(function() {
+        this.pause();
+    });
+
+    // YouTube 영상 정지
+    $("iframe.youtube").each(function() {
+        var src = $(this).attr("src");
+
+        if (src) {
+            $(this).attr("src", "");
+            $(this).attr("src", src);
+        }
+    });
+
+});
+
+
+/* 갤러리 이벤트 위임 */
+$(document).on("click", ".gallery-item", function() {
+
+    var imageSrc = $(this).attr("src");
+    var imageName = $(this).attr("alt");
+
+    // 팝업에 원본 이미지 표시
+    $("#popupImage").attr("src", imageSrc);
+
+    // 이미지 이름 표시
+    $("#popupTitle").text(imageName);
+
+    // 팝업 열기
+    $("#galleryPopup").popup("open");
+
+});
+
+
+/* 팝업 닫기 */
+$(document).on("click", "#popupClose", function() {
+
+    $("#galleryPopup").popup("close");
+
+});
+
+</script>
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<div data-role="page" id="home">
+
+    <div data-role="header">
+        <h1>경복궁 탐방</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <h2>경복궁 문화유산 탐방 앱</h2>
+
+        <p>조선 왕조의 역사와 궁궐 문화를 만나보세요.</p>
+
+        <ul data-role="listview" data-inset="true">
+
+            <li data-role="list-divider">탐방 메뉴</li>
+
+            <li>
+                <a href="#intro" data-transition="slide">
+                    경복궁 소개
+                </a>
+            </li>
+
+            <li>
+                <a href="#movie"
+                   data-rel="dialog"
+                   data-transition="slide">
+                    경복궁 영상
+                </a>
+            </li>
+
+            <li>
+                <a href="#music1" data-transition="slide">
+                    경복궁 음악 1
+                </a>
+            </li>
+
+            <li>
+                <a href="#music2" data-transition="slide">
+                    경복궁 음악 2
+                </a>
+            </li>
+
+            <li>
+                <a href="#gallery" data-transition="slide">
+                    경복궁 사진 갤러리
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div data-role="footer">
+        <h4>경복궁 문화유산 탐방</h4>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     INTRO
+========================= -->
+
+<div data-role="page" id="intro">
+
+    <div data-role="header">
+        <a href="#home" data-icon="home">홈</a>
+        <h1>경복궁 소개</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <h2>조선의 법궁, 경복궁</h2>
+
+        <div data-role="collapsible-set">
+
+            <div data-role="collapsible">
+                <h3>1. 경복궁의 역사</h3>
+
+                <p>
+                    경복궁은 1395년 조선 태조 때 창건된
+                    조선 왕조의 법궁입니다.
+                </p>
+
+                <p>
+                    임진왜란 때 소실되었으며,
+                    1867년 흥선대원군 주도로 중건되었습니다.
+                </p>
+            </div>
+
+            <div data-role="collapsible">
+                <h3>2. 경복궁의 주요 건축물</h3>
+
+                <p>
+                    <strong>근정전</strong><br>
+                    왕의 즉위식과 국가의 주요 행사를
+                    거행하던 정전입니다.
+                </p>
+
+                <p>
+                    <strong>경회루</strong><br>
+                    연못 위에 세워진 누각입니다.
+                </p>
+
+                <p>
+                    <strong>향원정</strong><br>
+                    궁궐 후원에 위치한 아름다운 정자입니다.
+                </p>
+            </div>
+
+            <div data-role="collapsible">
+                <h3>3. 경복궁 관람 예절</h3>
+
+                <ul>
+                    <li>문화유산을 소중히 다룹니다.</li>
+                    <li>시설물을 훼손하지 않습니다.</li>
+                    <li>지정된 관람 구역을 이용합니다.</li>
+                    <li>쓰레기를 함부로 버리지 않습니다.</li>
+                    <li>다른 관람객을 배려합니다.</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MOVIE
+========================= -->
+
+<div data-role="page" id="movie">
+
+    <div data-role="header">
+        <h1>경복궁 영상</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <h2>경복궁 유튜브 영상</h2>
+
+        <iframe class="youtube"
+                width="100%"
+                height="250"
+                src="https://www.youtube.com/embed/영상ID"
+                title="경복궁 소개 영상"
+                allowfullscreen>
+        </iframe>
+
+        <h2>경복궁 로컬 동영상</h2>
+
+        <video width="100%" controls preload="none">
+            <source src="media/gyeongbokgung.mp4"
+                    type="video/mp4">
+        </video>
+
+        <a href="#home"
+           data-role="button"
+           data-transition="slide">
+            홈으로
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MUSIC 1
+========================= -->
+
+<div data-role="page" id="music1">
+
+    <div data-role="header">
+        <a href="#home" data-icon="home">홈</a>
+        <h1>경복궁 음악 1</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <h2>전통 음악 감상 1</h2>
+
+        <audio controls preload="none" style="width:100%">
+            <source src="media/music1.mp3"
+                    type="audio/mpeg">
+        </audio>
+
+        <a href="#music2"
+           data-role="button"
+           data-transition="slide">
+            다음 음악
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MUSIC 2
+========================= -->
+
+<div data-role="page" id="music2">
+
+    <div data-role="header">
+        <a href="#home" data-icon="home">홈</a>
+        <h1>경복궁 음악 2</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <h2>전통 음악 감상 2</h2>
+
+        <audio controls preload="none" style="width:100%">
+            <source src="media/music2.mp3"
+                    type="audio/mpeg">
+        </audio>
+
+        <a href="#music1"
+           data-role="button"
+           data-transition="slide">
+            이전 음악
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     GALLERY
+========================= -->
+
+<div data-role="page" id="gallery">
+
+    <div data-role="header">
+        <a href="#home" data-icon="home">홈</a>
+        <h1>경복궁 갤러리</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <h2>경복궁 사진 갤러리</h2>
+
+        <p>사진을 클릭하면 원본 크기로 감상할 수 있습니다.</p>
+
+        <div class="gallery-grid">
+
+            <img src="images/gallery1.jpg"
+                 alt="경복궁 광화문"
+                 class="gallery-item">
+
+            <img src="images/gallery2.jpg"
+                 alt="경복궁 근정전"
+                 class="gallery-item">
+
+            <img src="images/gallery3.jpg"
+                 alt="경복궁 경회루"
+                 class="gallery-item">
+
+            <img src="images/gallery4.jpg"
+                 alt="경복궁 향원정"
+                 class="gallery-item">
+
+            <img src="images/gallery5.jpg"
+                 alt="경복궁 근정문"
+                 class="gallery-item">
+
+            <img src="images/gallery6.jpg"
+                 alt="경복궁 강녕전"
+                 class="gallery-item">
+
+            <img src="images/gallery7.jpg"
+                 alt="경복궁 교태전"
+                 class="gallery-item">
+
+            <img src="images/gallery8.jpg"
+                 alt="경복궁 수정전"
+                 class="gallery-item">
+
+            <img src="images/gallery9.jpg"
+                 alt="경복궁 자경전"
+                 class="gallery-item">
+
+            <img src="images/gallery10.jpg"
+                 alt="경복궁 흥례문"
+                 class="gallery-item">
+
+            <img src="images/gallery11.jpg"
+                 alt="경복궁 아미산"
+                 class="gallery-item">
+
+            <img src="images/gallery12.jpg"
+                 alt="경복궁 궁궐 전경"
+                 class="gallery-item">
+
+        </div>
+
+    </div>
+
+    <div data-role="footer">
+        <h4>경복궁 문화유산 탐방</h4>
+    </div>
+
+
+    <!-- =========================
+         IMAGE POPUP
+    ========================= -->
+
+    <div data-role="popup"
+         id="galleryPopup"
+         data-overlay-theme="b"
+         data-theme="a"
+         data-dismissible="true">
+
+        <div data-role="header">
+            <h2>사진 상세보기</h2>
+        </div>
+
+        <div role="main" class="ui-content">
+
+            <h3 id="popupTitle"></h3>
+
+            <img id="popupImage"
+                 src=""
+                 alt="선택한 경복궁 사진">
+
+            <a href="#"
+               id="popupClose"
+               data-role="button"
+               data-icon="delete"
+               data-rel="back">
+                닫기
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
+
+</body>
+</html>
